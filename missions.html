@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light" data-accent="indigo" data-size="md" data-font="sf">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Missions de stage et AP de Manel Kalkal — BTS SIO SISR.">
+  <title>Missions | Manel Kalkal — BTS SIO SISR</title>
+  <script>
+    (function(){var t=localStorage.getItem('theme')||'light',a=localStorage.getItem('accent')||'indigo',s=localStorage.getItem('size')||'md',f=localStorage.getItem('font')||'sf',r=document.documentElement;r.setAttribute('data-theme',t);r.setAttribute('data-accent',a);r.setAttribute('data-size',s);r.setAttribute('data-font',f);})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── E5 Banner ───────────────────────────────────────── */
+    .e5-banner {
+      display: flex; align-items: center; gap: 1.1rem;
+      padding: 1.2rem 1.5rem;
+      border-radius: 18px;
+      text-decoration: none;
+      transition: transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s;
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      border: 1px solid rgba(255,255,255,.1);
+      box-shadow: 0 4px 24px rgba(0,0,0,.18);
+    }
+    .e5-banner::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,149,0,.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .e5-banner:hover { transform: translateY(-3px) scale(1.008); box-shadow: 0 10px 40px rgba(0,0,0,.28); }
+    .e5-banner:active { transform: scale(.98); transition-duration: .07s; }
+    .e5-icon {
+      width: 56px; height: 56px; border-radius: 14px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      background: rgba(255,149,0,.2);
+      border: 1px solid rgba(255,149,0,.3);
+    }
+    .e5-text { flex: 1; min-width: 0; }
+    .e5-label { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: rgba(255,149,0,.9); margin-bottom: .2rem; }
+    .e5-title { font-size: 1rem; font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: .25rem; }
+    .e5-sub { font-size: .76rem; color: rgba(255,255,255,.45); font-weight: 500; }
+    .e5-arrow {
+      font-size: 1.3rem; color: rgba(255,255,255,.4); flex-shrink: 0;
+      transition: transform .18s, color .18s;
+    }
+    .e5-banner:hover .e5-arrow { transform: translate(3px,-3px); color: rgba(255,149,0,.9); }
+    /* ── Grid overview ───────────────────────────────────── */
+    .missions-overview {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.1rem;
+      margin-top: 0.5rem;
+    }
+    .mo-card {
+      border-radius: 20px;
+      padding: 1.4rem 1.5rem 1.3rem;
+      cursor: pointer;
+      transition: transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s;
+      display: flex; flex-direction: column; gap: 0.85rem;
+      position: relative; overflow: hidden; user-select: none;
+    }
+    [data-theme="light"] .mo-card {
+      background: #fff;
+      border: 1px solid rgba(0,0,0,.07);
+      box-shadow: 0 2px 14px rgba(0,0,0,.07);
+    }
+    [data-theme="dark"] .mo-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.09);
+    }
+    .mo-card:hover { transform: translateY(-4px) scale(1.015); box-shadow: 0 8px 32px rgba(0,0,0,.14); }
+    .mo-card:active { transform: scale(.97); transition-duration: .07s; }
+    .mo-card-top { display: flex; align-items: center; gap: 1rem; }
+    .mo-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; flex-shrink: 0;
+      box-shadow: 0 3px 12px rgba(0,0,0,.2);
+    }
+    .mo-title { font-size: 0.97rem; font-weight: 700; line-height: 1.3; flex: 1; }
+    .mo-tags  { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .mo-desc-preview {
+      font-size: 0.82rem; line-height: 1.55; opacity: .65;
+      display: -webkit-box; -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .mo-footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+    .mo-open-hint { font-size: 0.72rem; font-weight: 600; opacity: .35; letter-spacing: .03em; }
+    .mo-arrow {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 15px;
+    }
+    [data-theme="light"] .mo-arrow { background: rgba(0,0,0,.06); }
+    [data-theme="dark"]  .mo-arrow { background: rgba(255,255,255,.1); }
+    /* Tags */
+    .tag { display: inline-flex; align-items: center; height: 1.45rem; padding: 0 0.55rem; border-radius: 999px; font-size: 0.68rem; font-weight: 600; }
+    .tag-stage1 { background: rgba(0,122,255,.12);  color: #007AFF; }
+    .tag-stage2 { background: rgba(52,199,89,.12);  color: #34C759; }
+    .tag-ap     { background: rgba(175,82,222,.12); color: #AF52DE; }
+    .tag-cours  { background: rgba(255,149,0,.14);  color: #FF9500; }
+    .tag-tech   { background: rgba(128,128,128,.1); }
+    [data-theme="light"] .tag-tech { color: #555; }
+    [data-theme="dark"]  .tag-tech { color: #aaa; }
+    /* ── Modal ───────────────────────────────────────────── */
+    #mission-modal {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1rem;
+      opacity: 0; pointer-events: none; transition: opacity .25s;
+    }
+    #mission-modal.open { opacity: 1; pointer-events: all; }
+    .mm-panel {
+      width: 100%; max-width: 680px; max-height: 88vh;
+      border-radius: 24px; overflow: hidden;
+      display: flex; flex-direction: column;
+      transform: scale(.94) translateY(24px);
+      transition: transform .28s cubic-bezier(.34,1.56,.64,1);
+    }
+    [data-theme="light"] .mm-panel { background: #fff; box-shadow: 0 24px 80px rgba(0,0,0,.25); }
+    [data-theme="dark"]  .mm-panel { background: #1c1c1e; box-shadow: 0 24px 80px rgba(0,0,0,.6); }
+    #mission-modal.open .mm-panel { transform: scale(1) translateY(0); }
+    .mm-header {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1.5rem 1.5rem 1.1rem;
+      border-bottom: 1px solid rgba(128,128,128,.1); flex-shrink: 0;
+    }
+    .mm-icon {
+      width: 56px; height: 56px; border-radius: 15px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(0,0,0,.22);
+    }
+    .mm-meta { flex: 1; min-width: 0; }
+    .mm-title { font-size: 1.1rem; font-weight: 800; line-height: 1.25; margin-bottom: 0.5rem; }
+    .mm-tags  { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .mm-close {
+      width: 32px; height: 32px; border-radius: 50%; border: none;
+      background: rgba(128,128,128,.15); color: inherit;
+      font-size: 18px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: background .15s;
+    }
+    .mm-close:hover { background: rgba(128,128,128,.28); }
+    .mm-body { overflow-y: auto; padding: 1.25rem 1.5rem 1.5rem; flex: 1; }
+    .mm-desc { font-size: 0.9rem; line-height: 1.7; opacity: .8; margin-bottom: 1.25rem; }
+    .mm-steps { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .mm-steps li { display: flex; align-items: flex-start; gap: 0.65rem; font-size: 0.875rem; line-height: 1.55; }
+    .step-num {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 0.68rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    /* ── Mission detail sections ─────────────────────────── */
+    .mm-section { margin-bottom: 1.25rem; }
+    .mm-section-label {
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .06em; opacity: .45; margin-bottom: 0.55rem;
+    }
+    .mm-outils { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .mm-resultat {
+      border-left: 3px solid var(--accent);
+      padding-left: 0.85rem;
+      opacity: .85;
+    }
+    /* Schema réseau */
+    .mm-schema { border-radius: 14px; overflow: hidden; border: 1px solid var(--separator); background: var(--fill-4); margin: 0; }
+    .mm-schema img { width: 100%; display: block; cursor: zoom-in; transition: transform .25s; }
+    .mm-schema:hover img { transform: scale(1.01); }
+    .mm-schema figcaption { padding: 0.6rem 0.9rem; font-size: 0.83rem; color: var(--text-2); line-height: 1.55; }
+    /* Image carousel inside modal */
+    .mm-imgcarousel { border-radius: 16px; overflow: hidden; border: 1px solid rgba(128,128,128,.12); background: var(--fill-4); }
+    [data-theme="light"] .mm-imgcarousel { background: #f7f7f8; }
+    [data-theme="dark"]  .mm-imgcarousel { background: rgba(255,255,255,.04); }
+    .mm-ic-header { display: flex; align-items: center; justify-content: space-between; padding: .5rem .9rem; border-bottom: 1px solid rgba(128,128,128,.1); }
+    .mm-ic-badge-row { display: flex; align-items: center; gap: .45rem; }
+    .mm-shot-badge { font-size: .7rem; font-weight: 700; padding: .18rem .5rem; border-radius: 6px; white-space: nowrap; }
+    .mm-shot-interne { background: rgba(var(--accent-rgb),.12); color: var(--accent); }
+    .mm-shot-externe { background: rgba(245,158,11,.12); color: #D97706; }
+    .mm-shot-config  { background: rgba(52,199,89,.12);  color: #34C759; }
+    .mm-shot-iface { font-size: .8rem; font-weight: 600; }
+    .mm-ic-counter { font-size: .72rem; font-weight: 600; opacity: .38; white-space: nowrap; }
+    .mm-ic-img-wrap { position: relative; overflow: hidden; background: rgba(0,0,0,.04); cursor: zoom-in; }
+    .mm-ic-img-wrap img { width: 100%; display: block; transition: transform .25s; }
+    .mm-ic-img-wrap:hover img { transform: scale(1.015); }
+    .mm-ic-caption { padding: .7rem 1rem .6rem; font-size: .84rem; line-height: 1.6; min-height: 3.5rem; }
+    [data-theme="light"] .mm-ic-caption { color: #444; }
+    [data-theme="dark"]  .mm-ic-caption { color: rgba(255,255,255,.65); }
+    .mm-ic-nav { display: flex; align-items: center; justify-content: space-between; padding: .45rem .75rem .6rem; border-top: 1px solid rgba(128,128,128,.1); }
+    .mm-ic-btn { width: 34px; height: 34px; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 20px; transition: background .15s, opacity .15s; }
+    [data-theme="light"] .mm-ic-btn { background: rgba(0,0,0,.07); color: #333; }
+    [data-theme="dark"]  .mm-ic-btn { background: rgba(255,255,255,.1); color: #fff; }
+    .mm-ic-btn:hover:not(:disabled) { opacity: .7; }
+    .mm-ic-btn:disabled { opacity: .2; cursor: default; }
+    .mm-ic-dots { display: flex; gap: 5px; align-items: center; }
+    .mm-ic-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(128,128,128,.3); transition: background .2s, transform .2s; border: none; padding: 0; cursor: pointer; }
+    .mm-ic-dot.active { background: var(--accent); transform: scale(1.4); }
+    /* Carousel */
+    /* Lightbox */
+    #mission-lightbox { position:fixed; inset:0; z-index:99999; background:rgba(0,0,0,.9); display:none; align-items:center; justify-content:center; }
+    #mission-lightbox.open { display:flex; }
+    #mission-lightbox img { max-width:92vw; max-height:88vh; border-radius:10px; object-fit:contain; box-shadow:0 16px 64px rgba(0,0,0,.6); }
+    #lb-close { position:absolute; top:20px; right:24px; background:none; border:none; color:#fff; font-size:28px; cursor:pointer; opacity:.8; }
+    #lb-close:hover { opacity:1; }
+  </style>
+</head>
+<body>
+<nav class="navbar" role="navigation" aria-label="Navigation principale">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <span class="brand-mark">MK</span>
+      <span class="brand-name">Manel Kalkal</span>
+    </a>
+    <ul class="nav-menu" id="nav-menu" role="list">
+      <li><a href="index.html"       class="nav-link">Accueil</a></li>
+      <li><a href="about.html"       class="nav-link">À propos</a></li>
+      <li><a href="experiences.html" class="nav-link">Expériences</a></li>
+      <li><a href="skills.html"      class="nav-link">Compétences</a></li>
+      <li><a href="missions.html"    class="nav-link active">Missions</a></li>
+      <li><a href="projects.html" class="nav-link">Projets</a></li><li><a href="veille.html" class="nav-link">Veille technologique</a></li>
+      <li><a href="cv.html"          class="nav-link">CV</a></li>
+      <li><a href="pix.html"         class="nav-link">Certifications</a></li>
+      <li><a href="contact.html"     class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="theme-toggle" class="nav-icon-btn" aria-label="Basculer le thème"><span id="theme-icon">🌙</span></button>
+      <button id="settings-btn" class="nav-icon-btn" aria-label="Paramètres">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+      <button id="nav-burger" class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<aside id="settings-panel" class="settings-panel" aria-hidden="true">
+  <div class="settings-header">
+    <span class="settings-title">Apparence</span>
+    <button id="settings-close" class="settings-close">✕</button>
+  </div>
+  <div class="settings-section">
+    <p class="settings-label">Couleur d'accent</p>
+    <div class="settings-row">
+      <button class="accent-dot indigo" data-set-accent="indigo" aria-label="Indigo"></button>
+      <button class="accent-dot cyan"   data-set-accent="cyan"   aria-label="Cyan"></button>
+      <button class="accent-dot amber"  data-set-accent="amber"  aria-label="Ambre"></button>
+    </div>
+  </div>
+  <div class="settings-section">
+    <p class="settings-label">Taille du texte</p>
+    <div class="settings-row">
+      <button class="size-btn" data-set-size="sm">A<small>A</small></button>
+      <button class="size-btn active" data-set-size="md">A</button>
+      <button class="size-btn" data-set-size="lg"><big>A</big></button>
+    </div>
+  </div>
+  <div class="settings-section">
+    <p class="settings-label">Police</p>
+    <div class="settings-row">
+      <button class="font-btn active" data-set-font="sf">SF / Inter</button>
+      <button class="font-btn" data-set-font="manrope">Manrope</button>
+      <button class="font-btn" data-set-font="mono">Mono</button>
+    </div>
+  </div>
+</aside>
+<section class="page-hero"><div class="container"><div class="page-hero-inner reveal"><p class="section-eyebrow">Stage &amp; AP</p><h1 class="page-title">Missions</h1><p class="page-subtitle">Cliquez sur une mission pour l'ouvrir en détail.</p></div></div></section>
+<!-- ── E5 Tableau de synthèse ── -->
+<section class="section" style="padding-bottom:0">
+  <div class="container">
+    <a href="tableau-synthese-e5.pdf" target="_blank" rel="noopener" class="e5-banner reveal">
+      <div class="e5-icon">📋</div>
+      <div class="e5-text">
+        <div class="e5-label">Épreuve E5 — BTS SIO</div>
+        <div class="e5-title">Tableau de synthèse des missions</div>
+        <div class="e5-sub">Consulter mon tableau de synthèse E5</div>
+      </div>
+      <div class="e5-arrow">↗</div>
+    </a>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <h2 style="margin-bottom:20px">Stage 1 — ASER PRO</h2>
+    <div class="missions-overview">
+      <div class="mo-card" data-mission="tickets">
+        <div class="mo-card-top">
+          <div class="mo-icon" style="background:linear-gradient(145deg,#007AFF,#5AC8FA)">🙋</div>
+          <div class="mo-title">Assistance aux utilisateurs</div>
+        </div>
+        <div class="mo-tags"><span class="tag tag-stage1">Stage 1</span><span class="tag tag-tech">Tickets</span></div>
+        <div class="mo-desc-preview">Suivi et traitement des demandes utilisateurs.</div>
+        <div class="mo-footer"><span class="mo-open-hint">Voir le détail</span><div class="mo-arrow">›</div></div>
+      </div>
+      <div class="mo-card" data-mission="maintenance">
+        <div class="mo-card-top">
+          <div class="mo-icon" style="background:linear-gradient(145deg,#FF9500,#FFCC00)">🛠️</div>
+          <div class="mo-title">Maintenance informatique</div>
+        </div>
+        <div class="mo-tags"><span class="tag tag-stage1">Stage 1</span><span class="tag tag-tech">Maintenance</span></div>
+        <div class="mo-desc-preview">Vérification et maintenance des postes informatiques de l'équipe administrative.</div>
+        <div class="mo-footer"><span class="mo-open-hint">Voir le détail</span><div class="mo-arrow">›</div></div>
+      </div>
+      <div class="mo-card" data-mission="inventaire">
+        <div class="mo-card-top">
+          <div class="mo-icon" style="background:linear-gradient(145deg,#AF52DE,#8944AB)">📋</div>
+          <div class="mo-title">Gestion du parc informatique</div>
+        </div>
+        <div class="mo-tags"><span class="tag tag-stage1">Stage 1</span><span class="tag tag-tech">Inventaire</span></div>
+        <div class="mo-desc-preview">Participation à l'inventaire et à la gestion du parc informatique.</div>
+        <div class="mo-footer"><span class="mo-open-hint">Voir le détail</span><div class="mo-arrow">›</div></div>
+      </div>
+      <div class="mo-card" data-mission="siteweb">
+        <div class="mo-card-top">
+          <div class="mo-icon" style="background:linear-gradient(145deg,#5856D6,#007AFF)">💻</div>
+          <div class="mo-title">Développement d'un site web</div>
+        </div>
+        <div class="mo-tags"><span class="tag tag-stage1">Stage 1</span><span class="tag tag-tech">Web</span></div>
+        <div class="mo-desc-preview">Participation à la création d'un site web de services de déménagement.</div>
+        <div class="mo-footer"><span class="mo-open-hint">Voir le détail</span><div class="mo-arrow">›</div></div>
+      </div>
+    </div>
+    <h2 style="margin-top:40px;margin-bottom:20px">Stage 2 — TRANS-FAIRE</h2>
+    <div class="missions-overview">
+      <div class="mo-card" data-mission="virtualisation">
+        <div class="mo-card-top">
+          <div class="mo-icon" style="background:linear-gradient(145deg,#34C759,#30D158)">☁️</div>
+          <div class="mo-title">Infrastructure virtualisée</div>
+        </div>
+        <div class="mo-tags"><span class="tag tag-stage2">Stage 2</span><span class="tag tag-tech">VMware</span></div>
+        <div class="mo-desc-preview">Création et configuration de machines virtuelles.</div>
+        <div class="mo-footer"><span class="mo-open-hint">Voir le détail</span><div class="mo-arrow">›</div></div>
+      </div>
+      <div class="mo-card" data-mission="active-directory">
+        <div class="mo-card-top">
+          <div class="mo-icon" style="background:linear-gradient(145deg,#007AFF,#5856D6)">📁</div>
+          <div class="mo-title">Administration Active Directory</div>
+        </div>
+        <div class="mo-tags"><span class="tag tag-stage2">Stage 2</span><span class="tag tag-tech">AD DS</span></div>
+        <div class="mo-desc-preview">Création du domaine TRANSFAIRE.LOCAL, des utilisateurs, groupes et unités organisationnelles.</div>
+        <div class="mo-footer"><span class="mo-open-hint">Voir le détail</span><div class="mo-arrow">›</div></div>
+      </div>
+      <div class="mo-card" data-mission="services-reseau">
+        <div class="mo-card-top">
+          <div class="mo-icon" style="background:linear-gradient(145deg,#00BCD4,#0097A7)">🌐</div>
+          <div class="mo-title">Configuration des services réseau</div>
+        </div>
+        <div class="mo-tags"><span class="tag tag-stage2">Stage 2</span><span class="tag tag-tech">DNS</span><span class="tag tag-tech">DHCP</span></div>
+        <div class="mo-desc-preview">Installation et configuration des services DNS et DHCP.</div>
+        <div class="mo-footer"><span class="mo-open-hint">Voir le détail</span><div class="mo-arrow">›</div></div>
+      </div>
+      <div class="mo-card" data-mission="securite">
+        <div class="mo-card-top">
+          <div class="mo-icon" style="background:linear-gradient(145deg,#FF2D55,#FF375F)">🔐</div>
+          <div class="mo-title">Sécurisation des systèmes</div>
+        </div>
+        <div class="mo-tags"><span class="tag tag-stage2">Stage 2</span><span class="tag tag-tech">GPO</span></div>
+        <div class="mo-desc-preview">Configuration et tests des stratégies de sécurité du domaine.</div>
+        <div class="mo-footer"><span class="mo-open-hint">Voir le détail</span><div class="mo-arrow">›</div></div>
+      </div>
+      <div class="mo-card" data-mission="client">
+        <div class="mo-card-top">
+          <div class="mo-icon" style="background:linear-gradient(145deg,#2196F3,#1565C0)">🖥️</div>
+          <div class="mo-title">Intégration des postes clients</div>
+        </div>
+        <div class="mo-tags"><span class="tag tag-stage2">Stage 2</span><span class="tag tag-tech">Windows 11</span></div>
+        <div class="mo-desc-preview">Configuration réseau et intégration du poste TF-CLIENT-WIN au domaine.</div>
+        <div class="mo-footer"><span class="mo-open-hint">Voir le détail</span><div class="mo-arrow">›</div></div>
+      </div>
+<div class="mo-card" data-mission="automatisation"><div class="mo-card-top"><div class="mo-icon" style="background:linear-gradient(145deg,#5856D6,#AF52DE)">⚙️</div><div class="mo-title">Automatisation PowerShell</div></div><div class="mo-tags"><span class="tag tag-stage2">Stage 2</span></div><div class="mo-desc-preview">Projet TRANS-FAIRE — Automatisation de la création des comptes.</div><div class="mo-footer"><span class="mo-open-hint">Voir le détail</span><div class="mo-arrow">›</div></div></div>
+<div class="mo-card" data-mission="partages"><div class="mo-card-top"><div class="mo-icon" style="background:linear-gradient(145deg,#FF9500,#FFCC00)">📂</div><div class="mo-title">Partages réseau et permissions</div></div><div class="mo-tags"><span class="tag tag-stage2">Stage 2</span></div><div class="mo-desc-preview">Projet TRANS-FAIRE — Gestion des accès aux ressources.</div><div class="mo-footer"><span class="mo-open-hint">Voir le détail</span><div class="mo-arrow">›</div></div></div>
+<div class="mo-card" data-mission="glpi"><div class="mo-card-top"><div class="mo-icon" style="background:linear-gradient(145deg,#007AFF,#5AC8FA)">🎫</div><div class="mo-title">Gestion du parc avec GLPI</div></div><div class="mo-tags"><span class="tag tag-stage2">Stage 2</span></div><div class="mo-desc-preview">Projet TRANS-FAIRE — Déploiement d’un outil de support et d’inventaire.</div><div class="mo-footer"><span class="mo-open-hint">Voir le détail</span><div class="mo-arrow">›</div></div></div>
+    </div>
+  </div>
+</section>
+  <section class="section"><div class="container"><a href="transfaire/documentation-transfaire.pdf.pdf" target="_blank" rel="noopener" class="e5-banner"><div class="e5-icon">📄</div><div class="e5-text"><div class="e5-label">Stage 2 — TRANS-FAIRE</div><div class="e5-title">Documentation technique</div><div class="e5-sub">Consulter le dossier complet (PDF)</div></div><div class="e5-arrow">↗</div></a></div></section>
+<!-- Modal détail -->
+  <div id="mission-modal" role="dialog" aria-modal="true">
+    <div class="mm-panel">
+      <div class="mm-header">
+        <div class="mm-icon" id="mm-icon"></div>
+        <div class="mm-meta">
+          <div class="mm-title" id="mm-title"></div>
+          <div class="mm-tags"  id="mm-tags"></div>
+        </div>
+        <button class="mm-close" id="mm-close" aria-label="Fermer">&times;</button>
+      </div>
+      <div class="mm-body" id="mm-body"></div>
+    </div>
+  </div>
+  <!-- Lightbox -->
+  <div id="mission-lightbox">
+    <button id="lb-close">&times;</button>
+    <img id="lb-img" src="" alt="">
+  </div>
+  <script>
+  (function(){
+      var MISSION_DATA = {
+  tickets: {
+    icon: '🙋',
+    gradient: 'linear-gradient(145deg,#007AFF,#5AC8FA)',
+    title: 'Assistance aux utilisateurs',
+    tags: '<span class="tag tag-stage1">Stage 1</span>',
+    context: 'Stage de première année — ASER PRO',
+    realise: [
+      'Suivi des demandes utilisateurs.',
+      'Participation au traitement des tickets.'
+    ],
+    outils: ['Ticketing', 'Support informatique']
+  },
+  maintenance: {
+    icon: '🛠️',
+    gradient: 'linear-gradient(145deg,#FF9500,#FFCC00)',
+    title: 'Maintenance informatique',
+    tags: '<span class="tag tag-stage1">Stage 1</span>',
+    context: 'Stage de première année — ASER PRO',
+    realise: [
+      'Vérification des postes informatiques.',
+      'Participation à la maintenance des équipements utilisés par le personnel administratif.'
+    ],
+    outils: ['Postes de travail', 'Maintenance informatique']
+  },
+  inventaire: {
+    icon: '📋',
+    gradient: 'linear-gradient(145deg,#AF52DE,#8944AB)',
+    title: 'Gestion du parc informatique',
+    tags: '<span class="tag tag-stage1">Stage 1</span>',
+    context: 'Stage de première année — ASER PRO',
+    realise: [
+      'Participation à l’inventaire du matériel informatique.',
+      'Participation à la gestion du parc informatique.'
+    ],
+    outils: ['Inventaire', 'Gestion de parc']
+  },
+    siteweb: {
+    icon: '💻',
+    gradient: 'linear-gradient(145deg,#5856D6,#007AFF)',
+    title: 'Développement d’un site web',
+    tags: '<span class="tag tag-stage1">Stage 1</span>',
+    context: 'Projet de création d’un site vitrine pour ASER PRO, spécialisé dans la location de monte-meubles en Île-de-France.',
+    realise: [
+      'Participation au développement du site vitrine.',
+      'Création de la page d’accueil.',
+      'Présentation des services de l’entreprise.',
+      'Intégration des boutons de contact.'
+    ],
+    resultat: 'Réalisation d’une première version de la page d’accueil du site.',
+    screenshots: [
+      {
+        type: 'config',
+        lbl: '💻 Site web',
+        iface: 'Page d’accueil ASER PRO',
+        src: 'aserpro/site-accueil.png',
+        caption: 'Aperçu de la page d’accueil réalisée durant mon stage de première année chez ASER PRO.'
+      }
+    ]
+  },
+"virtualisation": {
+  "icon": "☁️",
+  "gradient": "linear-gradient(145deg,#34C759,#30D158)",
+  "title": "Infrastructure virtualisée",
+  "tags": "<span class=\"tag tag-stage2\">Stage 2</span>",
+  "context": "Projet TRANS-FAIRE — Déploiement d’une infrastructure de test.",
+  "realise": [
+    "Création de trois machines virtuelles sous VMware.",
+    "Installation de Windows Server 2022, Windows 11 et Debian 12.",
+    "Configuration du réseau NAT VMnet8 (192.168.205.0/24).",
+    "Réalisation du schéma logique sous Packet Tracer."
+  ],
+  "outils": [
+    "VMware",
+    "Windows Server 2022",
+    "Windows 11",
+    "Debian",
+    "Packet Tracer"
+  ],
+  "resultat": "Trois machines déployées : TF-SRV-AD, TF-CLIENT-WIN et TF-CLIENT-LINUX.",
+  "screenshots": [
+    {
+      "type": "config",
+      "lbl": "Schéma logique",
+      "iface": "Schéma logique",
+      "src": "transfaire/schema-reseau.webp.png",
+      "caption": "Représentation du réseau virtuel, non simulé dans Packet Tracer."
+    },
+    {
+      "type": "config",
+      "lbl": "Debian",
+      "iface": "Debian",
+      "src": "transfaire/debian-installation.webp.png",
+      "caption": "Installation de la machine Debian."
+    }
+  ]
+},
+"active-directory": {
+  "icon": "📁",
+  "gradient": "linear-gradient(145deg,#007AFF,#5856D6)",
+  "title": "Administration Active Directory",
+  "tags": "<span class=\"tag tag-stage2\">Stage 2</span>",
+  "context": "Projet TRANS-FAIRE — Centralisation des comptes.",
+  "realise": [
+    "Installation du rôle AD DS.",
+    "Création du domaine TRANSFAIRE.LOCAL.",
+    "Organisation des services en unités organisationnelles.",
+    "Création de cinq groupes et huit comptes initiaux."
+  ],
+  "outils": [
+    "AD DS",
+    "Windows Server 2022"
+  ],
+  "resultat": "Domaine et comptes créés.",
+  "screenshots": [
+    {
+      "type": "config",
+      "lbl": "Configuration AD DS",
+      "iface": "Configuration AD DS",
+      "src": "transfaire/ad-configuration.webp",
+      "caption": "Configuration de la forêt TRANSFAIRE.LOCAL."
+    },
+    {
+      "type": "config",
+      "lbl": "Organisation AD",
+      "iface": "Organisation AD",
+      "src": "transfaire/ad-organisation.webp",
+      "caption": "Unités organisationnelles du domaine."
+    }
+  ]
+},
+"services-reseau": {
+  "icon": "🌐",
+  "gradient": "linear-gradient(145deg,#00BCD4,#0097A7)",
+  "title": "Configuration des services réseau",
+  "tags": "<span class=\"tag tag-stage2\">Stage 2</span>",
+  "context": "Projet TRANS-FAIRE — Mise en place de DNS et DHCP.",
+  "realise": [
+    "Configuration de la zone DNS transfaire.local.",
+    "Vérification de la résolution des noms avec nslookup.",
+    "Configuration du service DHCP et vérification des baux."
+  ],
+  "outils": [
+    "DNS",
+    "DHCP",
+    "IPv4",
+    "Nslookup"
+  ],
+  "resultat": "Résolution DNS vérifiée et attribution DHCP observée.",
+  "screenshots": [
+    {
+      "type": "config",
+      "lbl": "Configuration DNS",
+      "iface": "Configuration DNS",
+      "src": "transfaire/dns-configuration.webp",
+      "caption": "Zone DNS du domaine."
+    },
+    {
+      "type": "config",
+      "lbl": "Test DNS",
+      "iface": "Test DNS",
+      "src": "transfaire/dns-test.webp.png",
+      "caption": "Vérification de la résolution des noms."
+    },
+    {
+      "type": "config",
+      "lbl": "Baux DHCP",
+      "iface": "Baux DHCP",
+      "src": "transfaire/dhcp-baux.webp.png",
+      "caption": "Consultation des baux DHCP."
+    }
+  ]
+},
+"securite": {
+  "icon": "🔐",
+  "gradient": "linear-gradient(145deg,#FF2D55,#FF375F)",
+  "title": "Sécurisation des systèmes",
+  "tags": "<span class=\"tag tag-stage2\">Stage 2</span>",
+  "context": "Projet TRANS-FAIRE — Administration des stratégies de groupe.",
+  "realise": [
+    "Configuration du verrouillage des comptes et du blocage du Store.",
+    "Configuration de la restriction USB ciblée sur les stagiaires.",
+    "Déploiement d’OpenVPN par GPO.",
+    "Vérification des stratégies avec gpresult."
+  ],
+  "outils": [
+    "GPO",
+    "Active Directory",
+    "Gpupdate",
+    "Gpresult"
+  ],
+  "resultat": "Application des GPO ordinateur et lecteurs réseau vérifiée. OpenVPN installé ; blocage effectif du Store et restriction USB à tester.",
+  "screenshots": [
+    {
+      "type": "config",
+      "lbl": "GPO utilisateur",
+      "iface": "GPO utilisateur",
+      "src": "transfaire/gpo-application.png.png",
+      "caption": "Lecteurs réseau appliqués ; restriction USB filtrée pour cet utilisateur."
+    },
+    {
+      "type": "config",
+      "lbl": "GPO ordinateur",
+      "iface": "GPO ordinateur",
+      "src": "transfaire/gpo-ordinateur.png",
+      "caption": "Stratégies ordinateur appliquées."
+    }
+  ]
+},
+"client": {
+  "icon": "🖥️",
+  "gradient": "linear-gradient(145deg,#2196F3,#1565C0)",
+  "title": "Intégration des postes clients",
+  "tags": "<span class=\"tag tag-stage2\">Stage 2</span>",
+  "context": "Projet TRANS-FAIRE — Intégration de Windows 11 au domaine.",
+  "realise": [
+    "Configuration IP et DNS du poste TF-CLIENT-WIN.",
+    "Jonction au domaine TRANSFAIRE.LOCAL.",
+    "Test de connexion avec un compte du domaine."
+  ],
+  "outils": [
+    "Windows 11",
+    "AD DS",
+    "DNS"
+  ],
+  "resultat": "Authentification au domaine réussie.",
+  "screenshots": []
+},
+"automatisation": {
+  "icon": "⚙️",
+  "gradient": "linear-gradient(145deg,#5856D6,#AF52DE)",
+  "title": "Automatisation PowerShell",
+  "tags": "<span class=\"tag tag-stage2\">Stage 2</span>",
+  "context": "Projet TRANS-FAIRE — Automatisation de la création des comptes.",
+  "realise": [
+    "Création d’un script interactif de création utilisateur.",
+    "Affectation à une unité organisationnelle et à un groupe.",
+    "Création du dossier personnel et configuration des permissions."
+  ],
+  "outils": [
+    "PowerShell",
+    "AD DS",
+    "NTFS"
+  ],
+  "resultat": "Création du compte de test et vérification de son dossier personnel.",
+  "screenshots": [
+    {
+      "type": "config",
+      "lbl": "Automatisation",
+      "iface": "Automatisation",
+      "src": "transfaire/powershell-automatisation.webp.png",
+      "caption": "Vérification du compte créé par le script."
+    }
+  ]
+},
+"partages": {
+  "icon": "📂",
+  "gradient": "linear-gradient(145deg,#FF9500,#FFCC00)",
+  "title": "Partages réseau et permissions",
+  "tags": "<span class=\"tag tag-stage2\">Stage 2</span>",
+  "context": "Projet TRANS-FAIRE — Gestion des accès aux ressources.",
+  "realise": [
+    "Création des cinq partages de service.",
+    "Configuration des droits SMB et NTFS par groupe.",
+    "Configuration des lecteurs personnels et de service."
+  ],
+  "outils": [
+    "SMB",
+    "NTFS",
+    "GPO"
+  ],
+  "resultat": "Lecteurs P: et R: visibles sur le poste client ; tests de refus d’accès restant à effectuer.",
+  "screenshots": [
+    {
+      "type": "config",
+      "lbl": "Permissions",
+      "iface": "Permissions",
+      "src": "transfaire/partages-permissions.webp.png",
+      "caption": "Configuration des droits sur les partages."
+    },
+    {
+      "type": "config",
+      "lbl": "Lecteurs réseau",
+      "iface": "Lecteurs réseau",
+      "src": "transfaire/lecteurs-reseau.webp.png",
+      "caption": "Lecteurs accessibles depuis le poste client."
+    }
+  ]
+},
+"glpi": {
+  "icon": "🎫",
+  "gradient": "linear-gradient(145deg,#007AFF,#5AC8FA)",
+  "title": "Gestion du parc avec GLPI",
+  "tags": "<span class=\"tag tag-stage2\">Stage 2</span>",
+  "context": "Projet TRANS-FAIRE — Déploiement d’un outil de support et d’inventaire.",
+  "realise": [
+    "Installation de GLPI sur Debian avec Apache, PHP et MariaDB.",
+    "Configuration de la liaison LDAP avec Active Directory.",
+    "Simulation de traitement et résolution d’un ticket.",
+    "Installation de GLPI Agent sur TF-CLIENT-WIN et remontée de l’inventaire."
+  ],
+  "outils": [
+    "GLPI",
+    "Debian",
+    "Apache",
+    "MariaDB",
+    "LDAP",
+    "GLPI Agent"
+  ],
+  "resultat": "Authentification LDAP testée, ticket de simulation résolu et poste client visible dans le parc.",
+  "screenshots": [
+    {
+      "type": "config",
+      "lbl": "Installation GLPI",
+      "iface": "Installation GLPI",
+      "src": "transfaire/glpi-installation.webp.png",
+      "caption": "Interface de GLPI."
+    },
+    {
+      "type": "config",
+      "lbl": "LDAP",
+      "iface": "LDAP",
+      "src": "transfaire/glpi-ldap.webp.png",
+      "caption": "Test de connexion à Active Directory."
+    },
+    {
+      "type": "config",
+      "lbl": "Ticket",
+      "iface": "Ticket",
+      "src": "transfaire/glpi-ticket-resolu.webp.png",
+      "caption": "Ticket de simulation résolu."
+    },
+    {
+      "type": "config",
+      "lbl": "Inventaire",
+      "iface": "Inventaire",
+      "src": "transfaire/glpi-inventaire.webp.png",
+      "caption": "Poste Windows remonté dans le parc."
+    }
+  ]
+}
+};
+    var MISSIONS = Object.keys(MISSION_DATA);
+    /* ── Modal ─────────────────────────────────────────── */
+    var modal   = document.getElementById('mission-modal');
+    var mmIcon  = document.getElementById('mm-icon');
+    var mmTitle = document.getElementById('mm-title');
+    var mmTags  = document.getElementById('mm-tags');
+    var mmBody  = document.getElementById('mm-body');
+    var currentMission = null;
+    function openModal(id){
+      var d = MISSION_DATA[id]; if(!d) return;
+      currentMission = id;
+      mmIcon.style.background = d.gradient;
+      mmIcon.textContent = d.icon;
+      mmTitle.innerHTML  = d.title;
+      mmTags.innerHTML   = d.tags;
+      var html = '';
+      if(d.context){
+        html+='<div class="mm-section"><div class="mm-section-label">📌 Contexte</div>'
+            +'<p class="mm-desc">'+d.context+'</p></div>';
+      }
+      if(d.realise&&d.realise.length){
+        html+='<div class="mm-section"><div class="mm-section-label">🔧 Ce que j\'ai réalisé</div>'
+            +'<ul class="mm-steps">';
+        d.realise.forEach(function(s,i){ html+='<li><span class="step-num">'+(i+1)+'</span><span>'+s+'</span></li>'; });
+        html+='</ul></div>';
+      }
+      if(d.outils&&d.outils.length){
+        html+='<div class="mm-section"><div class="mm-section-label">🛠 Outils utilisés</div>'
+            +'<div class="mm-outils">';
+        d.outils.forEach(function(o){ html+='<span class="tag tag-tech">'+o+'</span>'; });
+        html+='</div></div>';
+      }
+      if(d.resultat){
+        html+='<div class="mm-section"><div class="mm-section-label">✅ Résultat obtenu</div>'
+            +'<p class="mm-desc mm-resultat">'+d.resultat+'</p></div>';
+      }
+      if(d.schema){
+        html+='<div class="mm-section"><div class="mm-section-label">🗺 Schéma réseau AP</div>'
+             +'<figure class="mm-schema">'
+             +'<img src="'+d.schema.src+'" alt="Schéma réseau AP GSB" loading="lazy">'
+             +'<figcaption>'+d.schema.caption+'</figcaption>'
+             +'</figure></div>';
+      }
+      if(d.screenshots&&d.screenshots.length){
+        var sectionLbl = d.screenshots.some(function(s){return s.type==='interne'||s.type==='externe';}) ? '🖥 Règles par interface' : '📸 Captures';
+        html+='<div class="mm-section"><div class="mm-section-label">'+sectionLbl+'</div>'
+             +'<div class="mm-imgcarousel" id="mm-ic">'
+             +'<div class="mm-ic-header"><div class="mm-ic-badge-row" id="mm-ic-badge"></div><span class="mm-ic-counter" id="mm-ic-counter"></span></div>'
+             +'<div class="mm-ic-img-wrap" id="mm-ic-imgwrap"><img id="mm-ic-img" src="" alt="" loading="lazy"></div>'
+             +'<div class="mm-ic-caption" id="mm-ic-caption"></div>'
+             +'<div class="mm-ic-nav">'
+             +'<button class="mm-ic-btn" id="mm-ic-prev">&#8249;</button>'
+             +'<div class="mm-ic-dots" id="mm-ic-dots"></div>'
+             +'<button class="mm-ic-btn" id="mm-ic-next">&#8250;</button>'
+             +'</div>'
+             +'</div></div>';
+      }
+      mmBody.innerHTML = html;
+      if(d.screenshots&&d.screenshots.length){ initShotCarousel(d.screenshots); }
+      modal.classList.add('open');
+      document.body.style.overflow='hidden';
+    }
+    /* ── Shot carousel ────────────────────────────────── */
+    function initShotCarousel(shots){
+      var idx=0;
+      function badgeInfo(s){
+        var cls,lbl;
+        if(s.type==='interne'){cls='mm-shot-interne';lbl='🔒 Pare-feu Interne';}
+        else if(s.type==='externe'){cls='mm-shot-externe';lbl='🌐 Pare-feu Externe';}
+        else{cls='mm-shot-config';lbl='⚙️ Config';}
+        if(s.lbl) lbl=s.lbl;
+        return {cls:cls,lbl:lbl};
+      }
+      function render(){
+        var s=shots[idx];
+        var bi=badgeInfo(s);
+        var badge=document.getElementById('mm-ic-badge');
+        var counter=document.getElementById('mm-ic-counter');
+        var img=document.getElementById('mm-ic-img');
+        var cap=document.getElementById('mm-ic-caption');
+        var dots=document.getElementById('mm-ic-dots');
+        var prev=document.getElementById('mm-ic-prev');
+        var next=document.getElementById('mm-ic-next');
+        if(!badge) return;
+        badge.innerHTML='<span class="mm-shot-badge '+bi.cls+'">'+bi.lbl+'</span>'+(s.iface?'<span class="mm-shot-iface">'+s.iface+'</span>':'');
+        counter.textContent=(idx+1)+' / '+shots.length;
+        img.src=s.src; img.alt=s.iface||bi.lbl;
+        cap.innerHTML=s.caption;
+        dots.innerHTML=shots.map(function(_,i){ return '<button class="mm-ic-dot'+(i===idx?' active':'')+'" data-i="'+i+'" aria-label="Image '+(i+1)+'"></button>'; }).join('');
+        prev.disabled=(idx===0);
+        next.disabled=(idx===shots.length-1);
+        dots.querySelectorAll('.mm-ic-dot').forEach(function(d){
+          d.addEventListener('click',function(){idx=parseInt(d.dataset.i);render();});
+        });
+      }
+      render();
+      document.getElementById('mm-ic-prev').addEventListener('click',function(){if(idx>0){idx--;render();}});
+      document.getElementById('mm-ic-next').addEventListener('click',function(){if(idx<shots.length-1){idx++;render();}});
+      document.getElementById('mm-ic-imgwrap').addEventListener('click',function(){
+        var img=document.getElementById('mm-ic-img');
+        if(img) openSingleLightbox(img.src);
+      });
+    }
+    function closeModal(){
+      modal.classList.remove('open');
+      document.body.style.overflow='';
+      currentMission=null;
+    }
+    document.getElementById('mm-close').addEventListener('click',closeModal);
+    modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'){
+        if(lb.classList.contains('open')){closeLightbox();}
+        else closeModal();
+      }
+    });
+    /* ── Card event delegation ─────────────────────────── */
+    document.addEventListener('click',function(e){
+      var card=e.target.closest('.mo-card');
+      if(card){openModal(card.dataset.mission);return;}
+      /* Zoom schéma réseau */
+      var schemaImg=e.target.closest('.mm-schema img');
+      if(schemaImg){openSingleLightbox(schemaImg.src);return;}
+    });
+    /* ── Lightbox ──────────────────────────────────────── */
+    var lb=document.getElementById('mission-lightbox');
+    var lbImg=document.getElementById('lb-img');
+    function openSingleLightbox(src){lb.classList.add('lb-single');lbImg.src=src;lb.classList.add('open');}
+    function closeLightbox(){lb.classList.remove('open','lb-single');lbImg.src='';}
+    document.getElementById('lb-close').addEventListener('click',closeLightbox);
+    lb.addEventListener('click',function(e){if(e.target===lb)closeLightbox();});
+    document.addEventListener('keydown',function(e){if(lb.classList.contains('open')&&e.key==='Escape')closeLightbox();});
+  })();
+  </script>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Manel Kalkal</span>
+      <nav class="footer-nav">
+        <a href="about.html">À propos</a>
+        <a href="missions.html">Missions</a>
+        <a href="cv.html">CV</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <span class="footer-copy">© 2026 — Manel Kalkal</span>
+    </div>
+  </div>
+</footer>
+<button id="back-to-top" aria-label="Retour en haut">↑</button>
+<script src="script.js"></script>
+</body>
+</html>

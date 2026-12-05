@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light" data-accent="indigo" data-size="md" data-font="sf">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Veille technologique sur l'intelligence artificielle au service de la cybersécurité.">
+  <title>Veille technologique | BTS SIO SISR</title>
+  <script>
+    (function(){var t=localStorage.getItem('theme')||'light',a=localStorage.getItem('accent')||'indigo',s=localStorage.getItem('size')||'md',f=localStorage.getItem('font')||'sf',r=document.documentElement;r.setAttribute('data-theme',t);r.setAttribute('data-accent',a);r.setAttribute('data-size',s);r.setAttribute('data-font',f);})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="Navigation principale">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <span class="brand-mark">MK</span>
+      <span class="brand-name">Manel Kalkal</span>
+    </a>
+    <ul class="nav-menu" id="nav-menu" role="list">
+      <li><a href="index.html"           class="nav-link">Accueil</a></li>
+      <li><a href="about.html"           class="nav-link">À propos</a></li>
+      <li><a href="experiences.html"     class="nav-link">Expériences</a></li>
+      <li><a href="skills.html"          class="nav-link">Compétences</a></li>
+      <li><a href="missions.html"    class="nav-link">Missions</a></li>
+      <li><a href="projects.html" class="nav-link">Projets</a></li><li><a href="veille.html" class="nav-link">Veille technologique</a></li>
+      <li><a href="cv.html"          class="nav-link">CV</a></li>
+      <li><a href="pix.html"         class="nav-link">Certifications</a></li>
+      <li><a href="contact.html"     class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="theme-toggle" class="nav-icon-btn" aria-label="Basculer le thème"><span id="theme-icon">🌙</span></button>
+      <button id="settings-btn" class="nav-icon-btn" aria-label="Paramètres">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+      <button id="nav-burger" class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<aside id="settings-panel" class="settings-panel" aria-hidden="true">
+  <div class="settings-header">
+    <span class="settings-title">Apparence</span>
+    <button id="settings-close" class="settings-close">✕</button>
+  </div>
+  <div class="settings-section">
+    <p class="settings-label">Couleur d'accent</p>
+    <div class="settings-row">
+      <button class="accent-dot indigo" data-set-accent="indigo" aria-label="Indigo"></button>
+      <button class="accent-dot cyan"   data-set-accent="cyan"   aria-label="Cyan"></button>
+      <button class="accent-dot amber"  data-set-accent="amber"  aria-label="Ambre"></button>
+    </div>
+  </div>
+  <div class="settings-section">
+    <p class="settings-label">Taille du texte</p>
+    <div class="settings-row">
+      <button class="size-btn" data-set-size="sm">A<small>A</small></button>
+      <button class="size-btn active" data-set-size="md">A</button>
+      <button class="size-btn" data-set-size="lg"><big>A</big></button>
+    </div>
+  </div>
+  <div class="settings-section">
+    <p class="settings-label">Police</p>
+    <div class="settings-row">
+      <button class="font-btn active" data-set-font="sf">SF / Inter</button>
+      <button class="font-btn" data-set-font="manrope">Manrope</button>
+      <button class="font-btn" data-set-font="mono">Mono</button>
+    </div>
+  </div>
+</aside>
+
+
+  
+      <section class="page-hero">
+  <div class="container">
+    <div class="page-hero-inner reveal">
+      <p class="section-eyebrow">Veille technologique</p>
+      <h1 class="page-title">Intelligence artificielle &amp; Cybersécurité</h1>
+      <p class="page-subtitle">
+        L'intelligence artificielle au service de la protection
+        des systèmes d'information.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <div class="ios-card reveal" style="padding:30px;margin-bottom:30px">
+      <h2>🎯 Ma problématique</h2>
+      <p style="margin-top:15px">
+        Comment l'intelligence artificielle permet-elle de
+        renforcer la cybersécurité des entreprises face
+        aux nouvelles menaces ?
+      </p>
+      <p style="margin-top:15px">
+        J'ai choisi ce sujet car il associe les compétences
+        acquises durant mon BTS SIO SISR à mon intérêt pour
+        l'intelligence artificielle et mon projet de
+        poursuite d'études.
+      </p>
+    </div>
+
+    <div class="projects-grid stagger-grid">
+
+      <article class="project-card ios-card">
+        <div class="project-header">
+          <div class="project-icon" style="background:linear-gradient(135deg,#007AFF,#5AC8FA)">🎯</div>
+        </div>
+        <h3 class="project-title">Objectifs de ma veille</h3>
+        <p class="project-desc">
+          Comprendre les applications de l'intelligence
+          artificielle dans la cybersécurité, identifier
+          les nouvelles solutions de protection et analyser
+          leurs avantages et leurs limites.
+        </p>
+        <div class="project-tags">
+          <span class="chip">IA</span>
+          <span class="chip">Cybersécurité</span>
+          <span class="chip">Innovation</span>
+        </div>
+      </article>
+
+      <article class="project-card ios-card">
+        <div class="project-header">
+          <div class="project-icon" style="background:linear-gradient(135deg,#AF52DE,#5856D6)">🔎</div>
+        </div>
+        <h3 class="project-title">Méthodologie de veille</h3>
+        <p class="project-desc">
+          Recherche régulière d'articles spécialisés,
+          sélection de sources fiables, comparaison
+          des informations et rédaction de synthèses.
+        </p>
+        <div class="project-tags">
+          <span class="chip">Recherche</span>
+          <span class="chip">Analyse</span>
+          <span class="chip">Documentation</span>
+        </div>
+      </article>
+
+      <article class="project-card ios-card">
+        <div class="project-header">
+          <div class="project-icon" style="background:linear-gradient(135deg,#34C759,#30D158)">📰</div>
+        </div>
+        <h3 class="project-title">Sources de veille</h3>
+        <p class="project-desc">
+          Sélection de sources institutionnelles
+          et spécialisées dans la sécurité informatique.
+        </p>
+        <div class="project-footer">
+          <a href="https://cyber.gouv.fr/" target="_blank" rel="noopener" class="btn-ghost">ANSSI ↗</a>
+          <a href="https://www.cert.ssi.gouv.fr/" target="_blank" rel="noopener" class="btn-ghost">CERT-FR ↗</a>
+          <a href="https://www.enisa.europa.eu/" target="_blank" rel="noopener" class="btn-ghost">ENISA ↗</a>
+        </div>
+      </article>
+
+      <article class="project-card ios-card">
+        <div class="project-header">
+          <div class="project-icon" style="background:linear-gradient(135deg,#FF9500,#FFCC00)">🛡️</div>
+        </div>
+        <h3 class="project-title">Axes de recherche</h3>
+        <p class="project-desc">
+          Détection des cybermenaces, analyse des
+          comportements anormaux, automatisation de la
+          réponse aux incidents et risques liés à
+          l'utilisation de l'intelligence artificielle.
+        </p>
+        <div class="project-tags">
+          <span class="chip">Machine Learning</span>
+          <span class="chip">Détection</span>
+          <span class="chip">Protection</span>
+        </div>
+      </article>
+
+    </div>
+
+    <h2 style="margin-top:40px;margin-bottom:20px">
+      📰 Articles et actualités
+    </h2>
+
+    <div class="ios-card reveal" style="padding:25px">
+      <p>
+        Cette rubrique rassemble les articles sélectionnés
+        dans le cadre de ma veille technologique.
+      </p>
+    </div>
+
+    <h2 style="margin-top:40px;margin-bottom:20px">
+      📊 Synthèse de ma veille
+    </h2>
+
+    <div class="projects-grid stagger-grid">
+
+  <article class="project-card ios-card">
+    <div class="project-header">
+      <div class="project-icon" style="background:linear-gradient(135deg,#007AFF,#5856D6)">🔎</div>
+      <div class="project-meta">
+        <span class="project-type">ANSSI</span>
+        <span class="project-date">17 juillet 2025</span>
+      </div>
+    </div>
+
+    <h3 class="project-title">L'IA au service de la détection des incidents</h3>
+
+    <p class="project-desc">
+      Étude menée auprès de 48 entreprises de cybersécurité
+      concernant l'intégration de l'intelligence artificielle
+      dans la détection et la réponse aux incidents.
+      Étude complétée en février 2026.
+    </p>
+
+    <p><strong>Analyse :</strong> L'IA peut contribuer à améliorer
+    la surveillance des systèmes et la réactivité des équipes
+    de sécurité.</p>
+
+    <div class="project-tags">
+      <span class="chip">Détection</span>
+      <span class="chip">Supervision</span>
+      <span class="chip">IA</span>
+    </div>
+
+    <div class="project-footer">
+      <a href="https://cyber.gouv.fr/nous-connaitre/publications/etude-de-marche/etude-de-marche-ia/" target="_blank" rel="noopener" class="btn-ghost">Lire la publication ↗</a>
+    </div>
+  </article>
+
+
+  <article class="project-card ios-card">
+    <div class="project-header">
+      <div class="project-icon" style="background:linear-gradient(135deg,#FF3B30,#FF9500)">🛡️</div>
+      <div class="project-meta">
+        <span class="project-type">CERT-FR</span>
+        <span class="project-date">4 février 2026</span>
+      </div>
+    </div>
+
+    <h3 class="project-title">L'IA générative face aux cyberattaques</h3>
+
+    <p class="project-desc">
+      Rapport consacré à l'évolution des menaces
+      informatiques associées à l'intelligence artificielle
+      générative et aux limites de cette technologie.
+    </p>
+
+    <p><strong>Analyse :</strong> Les entreprises doivent
+    adapter leurs solutions de protection à l'évolution
+    des menaces informatiques.</p>
+
+    <div class="project-tags">
+      <span class="chip">Cybermenaces</span>
+      <span class="chip">Prévention</span>
+    </div>
+
+    <div class="project-footer">
+      <a href="https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-001/" target="_blank" rel="noopener" class="btn-ghost">Lire le rapport ↗</a>
+    </div>
+  </article>
+
+
+  <article class="project-card ios-card">
+    <div class="project-header">
+      <div class="project-icon" style="background:linear-gradient(135deg,#34C759,#009E60)">📊</div>
+      <div class="project-meta">
+        <span class="project-type">Google Threat Intelligence</span>
+        <span class="project-date">30 septembre 2026</span>
+      </div>
+    </div>
+
+    <h3 class="project-title">La découverte des vulnérabilités à l'ère de l'IA</h3>
+
+    <p class="project-desc">
+      Une étude sur l'évolution des vulnérabilités informatiques.
+      Le nombre mensuel de vulnérabilités divulguées est passé
+      de 5 045 en janvier à 10 740 en août 2026.
+    </p>
+
+    <p><strong>Analyse :</strong> Cette évolution souligne
+    l'importance de la gestion des vulnérabilités et
+    des mises à jour de sécurité.</p>
+
+    <div class="project-tags">
+      <span class="chip">Vulnérabilités</span>
+      <span class="chip">Sécurité</span>
+      <span class="chip">Source anglaise</span>
+    </div>
+
+    <div class="project-footer">
+      <a href="https://cloud.google.com/blog/topics/threat-intelligence/vulnerability-discovery-and-exploitation-trends-in-the-ai-era" target="_blank" rel="noopener" class="btn-ghost">Lire la publication ↗</a>
+    </div>
+  </article>
+
+
+  <article class="project-card ios-card">
+    <div class="project-header">
+      <div class="project-icon" style="background:linear-gradient(135deg,#AF52DE,#5856D6)">🔐</div>
+      <div class="project-meta">
+        <span class="project-type">ANSSI</span>
+        <span class="project-date">17 novembre 2026</span>
+      </div>
+    </div>
+
+    <h3 class="project-title">Sécurisation des systèmes d'IA générative</h3>
+
+    <p class="project-desc">
+      Recommandations de sécurité concernant les systèmes
+      d'IA générative utilisant des connaissances externes,
+      notamment les architectures RAG.
+    </p>
+
+    <p><strong>Analyse :</strong> Les systèmes d'IA doivent
+    respecter les principes de confidentialité,
+    d'intégrité et de disponibilité des données.</p>
+
+    <div class="project-tags">
+      <span class="chip">IA générative</span>
+      <span class="chip">Protection des données</span>
+      <span class="chip">RAG</span>
+    </div>
+
+    <div class="project-footer">
+      <a href="https://messervices.cyber.gouv.fr/guides/recommandations-securite-systeme-IA-generative-rag" target="_blank" rel="noopener" class="btn-ghost">Lire le guide ↗</a>
+    </div>
+  </article>
+
+</div>
+
+<p style="margin-top:20px;font-size:13px;opacity:0.7">
+  Dernière mise à jour : 30 novembre 2026.
+</p>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Manel Kalkal</span>
+      <nav class="footer-nav">
+        <a href="about.html">À propos</a>
+        <a href="missions.html">Missions</a>
+        <a href="cv.html">CV</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <span class="footer-copy">© 2026 — Manel Kalkal</span>
+    </div>
+  </div>
+</footer>
+
+<button id="back-to-top" aria-label="Retour en haut">↑</button>
+<script src="script.js"></script>
+</body>
+</html>
