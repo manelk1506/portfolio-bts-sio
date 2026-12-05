@@ -781,6 +781,32 @@ function initIOSInterface() {
 
   /* Construire Lock Screen → au déverouillage, afficher HomeScreen */
   homeScreen.show();
+
+const themeBtn = document.createElement('button');
+themeBtn.textContent =
+    document.documentElement.dataset.theme === 'dark' ? '☀️' : '🌙';
+
+themeBtn.setAttribute('aria-label', 'Changer le thème');
+
+themeBtn.style.cssText = `
+    background: rgba(255,255,255,.25);
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 12px;
+    padding: 5px 10px;
+    font-size: 16px;
+    cursor: pointer;
+`;
+
+document.querySelector('.ios-statusbar__icons')
+    .prepend(themeBtn);
+
+themeBtn.addEventListener('click', () => {
+    document.getElementById('ios-cc-dark').click();
+
+    themeBtn.textContent =
+        document.documentElement.dataset.theme === 'dark'
+        ? '☀️' : '🌙';
+});
 }
 
 window.initIOSInterface = initIOSInterface;
