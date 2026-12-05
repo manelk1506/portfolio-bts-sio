@@ -3632,7 +3632,7 @@ body:has(#site-tabbar) { padding-bottom: 68px; }
    ================================================== */
 
 /* Palette principale */
-:root,
+:root:not([data-theme="dark"]),
 [data-theme="light"] {
   --bg: #F1EFF9;
   --bg-grouped: #ECEAF7;
@@ -3826,3 +3826,8 @@ body:has(#site-tabbar) { padding-bottom: 68px; }
   border: 1px solid rgba(255,255,255,.85);
   box-shadow: 0 8px 25px rgba(65,55,120,.2);
 }
+
+/* Contraste des fenêtres de mission en mode sombre */
+[data-theme="dark"] .mm-panel { color: #F5F5FA; }
+[data-theme="dark"] .mm-section-label { opacity: .8; }
+[data-theme="dark"] .mm-close { color: #F5F5FA; }
