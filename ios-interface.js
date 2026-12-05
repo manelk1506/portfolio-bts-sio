@@ -780,7 +780,7 @@ function initIOSInterface() {
   const homeScreen = new HomeScreen(wrapper);
 
   /* Construire Lock Screen → au déverouillage, afficher HomeScreen */
-  chomeScreen.show();
+  homeScreen.show();
 }
 
 window.initIOSInterface = initIOSInterface;
