@@ -648,4 +648,40 @@ body.ios-active .wallpaper { display: none !important; }
 
 .ios-navbar {
   background: rgba(235,230,250,.95);
+}/* SOFT FUTURISTIC — Mode nuit mobile */
+
+[data-theme="dark"] .ios-homescreen {
+    background: linear-gradient(
+        rgba(15, 10, 35, .65),
+        rgba(15, 10, 35, .85)
+    ), url('wallpaper.png') center / cover no-repeat !important;
+}
+
+[data-theme="dark"] .ios-icon__label {
+    color: #F5F5FA !important;
+    text-shadow: 0 2px 5px #000;
+}
+
+[data-theme="dark"] .ios-profile-widget {
+    background: rgba(35, 30, 60, .75);
+    border-color: rgba(255,255,255,.2);
+    color: #F5F5FA;
+}
+
+[data-theme="dark"] .ios-profile-greeting {
+    color: #C5BDDD;
+}
+
+[data-theme="dark"] .ios-profile-badge {
+    background: rgba(130,117,194,.25);
+    color: #DDD6FF;
+}
+
+[data-theme="dark"] .ios-dock__inner {
+    background: rgba(35,30,60,.65) !important;
+    border-color: rgba(255,255,255,.2);
+}
+
+[data-theme="dark"] .ios-navbar {
+    background: #211D30;
 }
