@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.head.appendChild(css);
 
         const script = document.createElement('script');
-        script.src = 'ios-interface.js';
+        script.src = 'ios-interface.js?v=2';
         script.onload = () => window.initIOSInterface();
         document.body.appendChild(script);
     }
